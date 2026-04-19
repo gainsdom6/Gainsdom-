@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAINSDOM — Home Fitness, Redefined</title>
+<meta name="description" content="GAINSDOM curates the best home workout equipment so you never need a gym again.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET ─── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --bg:#080808; --bg2:#111; --bg3:#181818;
+  --border:rgba(255,255,255,0.07);
+  --purple:#9B2D9B; --pm:#B535B5; --pl:#CC44CC;
+  --pg:rgba(155,45,155,0.15);
+  --white:#F4F4F4; --muted:#666; --muted2:#3a3a3a;
+  --fd:'Bebas Neue',sans-serif;
+  --fh:'Syne',sans-serif;
+  --fb:'DM Sans',sans-serif;
+  --nav-h:64px;
+}
+html { scroll-behavior:smooth; }
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:var(--fb);
+  font-weight:400;
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img { max-width:100%; display:block; }
+a { text-decoration:none; }
+::-webkit-scrollbar { width:3px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:var(--purple); }
+
+/* ─── NOISE ─── */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.022; pointer-events:none; z-index:9999;
+}
+
+/* ═══════════════════════════════
+   NAV
+═══════════════════════════════ */
+nav {
+  position:fixed; top:0; left:0; right:0;
+  z-index:500;
+  height:var(--nav-h);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 24px;
+  background:rgba(8,8,8,.92);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo {
+  font-family:var(--fd);
+  font-size:1.6rem;
+  letter-spacing:4px;
+  color:var(--pm);
+  cursor:pointer;
+  text-shadow:0 0 28px rgba(181,53,181,.45);
+  user-select:none;
+  transition:text-shadow .3s;
+  flex-shrink:0;
+}
+.nav-logo:hover { text-shadow:0 0 52px rgba(181,53,181,.75); }
+
+/* Desktop links */
+.nav-links {
+  display:flex;
+  gap:4px;
+  list-style:none;
+  align-items:center;
+}
+.nav-links a {
+  color:var(--muted);
+  font-size:.75rem;
+  font-weight:500;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  padding:8px 16px;
+  border-radius:3px;
+  transition:all .25s;
+  border:1px solid transparent;
+  white-space:nowrap;
+}
+.nav-links a:hover { color:var(--white); border-color:var(--border); }
+.nav-links a.active { color:var(--white); background:var(--purple); border-color:var(--purple); }
+.nav-cta { background:var(--purple)!important; color:var(--white)!important; border-color:var(--purple)!important; }
+.nav-cta:hover { background:var(--pm)!important; }
+
+/* Hamburger */
+.hamburger {
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  gap:5px;
+  width:40px; height:40px;
+  cursor:pointer;
+  background:none;
+  border:1px solid var(--border);
+  border-radius:3px;
+  padding:8px;
+  flex-shrink:0;
+}
+.hamburger span {
+  display:block;
+  height:1.5px;
+  background:var(--white);
+  border-radius:2px;
+  transition:all .3s;
+  transform-origin:center;
+}
+.hamburger.open span:nth-child(1) { transform:translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+.hamburger.open span:nth-child(3) { transform:translateY(-6.5px) rotate(-45deg); }
+
+/* Mobile menu drawer */
+.mobile-menu {
+  display:none;
+  position:fixed;
+  top:var(--nav-h); left:0; right:0;
+  background:rgba(8,8,8,.98);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  z-index:499;
+  padding:16px 24px 24px;
+  flex-direction:column;
+  gap:4px;
+}
+.mobile-menu.open { display:flex; }
+.mobile-menu a {
+  display:block;
+  color:var(--muted);
+  font-size:.9rem;
+  font-weight:500;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  padding:14px 16px;
+  border-radius:3px;
+  border:1px solid transparent;
+  transition:all .2s;
+}
+.mobile-menu a:hover,
+.mobile-menu a.active { color:var(--white); background:var(--purple); border-color:var(--purple); }
+
+/* ═══════════════════════════════
+   PAGES
+═══════════════════════════════ */
+.page { display:none; padding-top:var(--nav-h); }
+.page.active { display:block; }
+
+/* ═══════════════════════════════
+   SHARED UTILITIES
+═══════════════════════════════ */
+.container { width:100%; max-width:1140px; margin:0 auto; padding:0 24px; }
+.section { padding:72px 24px; max-width:1140px; margin:0 auto; }
+.divider { width:100%; height:1px; background:var(--border); }
+
+.label {
+  font-size:.65rem;
+  font-weight:600;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:var(--pl);
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.label::before { content:''; width:20px; height:1px; background:var(--pl); flex-shrink:0; }
+
+.heading {
+  font-family:var(--fh);
+  font-weight:800;
+  font-size:clamp(1.9rem, 5vw, 3.6rem);
+  line-height:1.08;
+  color:var(--white);
+  margin-bottom:18px;
+}
+.heading span { color:var(--pm); }
+
+.body-text {
+  font-size:.95rem;
+  color:var(--muted);
+  line-height:1.85;
+  font-weight:300;
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(22px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes pulse {
+  0%,100% { transform:translate(-50%,-50%) scale(1); opacity:.65; }
+  50%      { transform:translate(-50%,-50%) scale(1.15); opacity:1; }
+}
+@keyframes blink {
+  0%,100% { opacity:1; } 50% { opacity:.15; }
+}
+@keyframes drawLine {
+  0%   { transform:scaleY(0); transform-origin:top; }
+  50%  { transform:scaleY(1); transform-origin:top; }
+  51%  { transform:scaleY(1); transform-origin:bottom; }
+  100% { transform:scaleY(0); transform-origin:bottom; }
+}
+
+/* ═══════════════════════════════
+   BUTTONS
+═══════════════════════════════ */
+.btn-primary {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--purple); color:var(--white);
+  font-family:var(--fb); font-weight:600;
+  font-size:.82rem; letter-spacing:1.5px; text-transform:uppercase;
+  padding:15px 30px; border:none; cursor:pointer;
+  border-radius:2px; position:relative; overflow:hidden;
+  transition:all .3s; white-space:nowrap;
+}
+.btn-primary::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);
+  transform:translateX(-100%); transition:transform .5s;
+}
+.btn-primary:hover::after { transform:translateX(100%); }
+.btn-primary:hover { background:var(--pm); transform:translateY(-2px); box-shadow:0 14px 40px rgba(155,45,155,.35); }
+
+.btn-ghost {
+  display:inline-flex; align-items:center;
+  background:transparent; color:var(--muted);
+  font-family:var(--fb); font-weight:600;
+  font-size:.82rem; letter-spacing:1.5px; text-transform:uppercase;
+  padding:15px 30px; border:1px solid var(--border);
+  cursor:pointer; border-radius:2px; transition:all .3s; white-space:nowrap;
+}
+.btn-ghost:hover { color:var(--white); border-color:rgba(255,255,255,.2); transform:translateY(-2px); }
+
+/* ═══════════════════════════════
+   PAGE 1 — ABOUT
+═══════════════════════════════ */
+
+/* Hero */
+.hero {
+  position:relative;
+  min-height:calc(100svh - var(--nav-h));
+  display:grid; place-items:center;
+  text-align:center;
+  padding:60px 24px 100px;
+  overflow:hidden;
+}
+.hero-glow {
+  position:absolute;
+  width:min(700px, 140vw); height:min(700px, 140vw);
+  background:radial-gradient(circle, rgba(155,45,155,.18) 0%, transparent 65%);
+  top:50%; left:50%; transform:translate(-50%,-50%);
+  pointer-events:none;
+  animation:pulse 6s ease-in-out infinite;
+}
+.hero-grid {
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(155,45,155,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(155,45,155,.055) 1px, transparent 1px);
+  background-size:55px 55px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 80%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 80%);
+  pointer-events:none;
+}
+.hero-inner { position:relative; z-index:2; max-width:860px; width:100%; }
+
+.hero-pill {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(155,45,155,.12); border:1px solid rgba(155,45,155,.3);
+  color:var(--pl); font-size:.68rem; font-weight:600;
+  letter-spacing:3px; text-transform:uppercase;
+  padding:7px 16px; border-radius:999px;
+  margin-bottom:28px;
+  animation:fadeUp .8s .1s both;
+}
+.hero-pill::before {
+  content:''; width:6px; height:6px;
+  background:var(--pl); border-radius:50%;
+  animation:blink 1.5s infinite; flex-shrink:0;
+}
+
+.hero-h1 {
+  font-family:var(--fd);
+  font-size:clamp(4.2rem, 18vw, 11rem);
+  line-height:.88;
+  letter-spacing:2px;
+  color:var(--white);
+  margin-bottom:22px;
+  animation:fadeUp .8s .2s both;
+}
+.hero-h1 em {
+  font-style:normal; color:var(--pm); display:block;
+  text-shadow:0 0 70px rgba(181,53,181,.45);
+}
+
+.hero-p {
+  font-size:clamp(.92rem, 2.5vw, 1.15rem);
+  color:var(--muted); max-width:520px;
+  margin:0 auto 40px; font-weight:300; line-height:1.8;
+  animation:fadeUp .8s .3s both;
+}
+
+.hero-actions {
+  display:flex; gap:12px; justify-content:center; flex-wrap:wrap;
+  animation:fadeUp .8s .4s both;
+}
+
+.scroll-hint {
+  position:absolute; bottom:28px; left:50%;
+  transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:7px;
+  color:var(--muted2); font-size:.62rem; letter-spacing:3px; text-transform:uppercase;
+  animation:fadeUp 1s .9s both; z-index:2;
+}
+.scroll-line {
+  width:1px; height:44px;
+  background:linear-gradient(to bottom, var(--purple), transparent);
+  animation:drawLine 2s ease-in-out infinite;
+}
+
+/* Mission */
+.about-mission {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:64px;
+  align-items:center;
+  padding:80px 24px;
+  max-width:1140px;
+  margin:0 auto;
+}
+.mission-box {
+  aspect-ratio:1/1;
+  background:var(--bg2);
+  border:1px solid var(--border);
+  display:grid; place-items:center;
+  font-size:clamp(4rem, 12vw, 7rem);
+  position:relative; overflow:hidden;
+}
+.mission-box::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(circle at 30% 30%, rgba(155,45,155,.14) 0%, transparent 60%);
+}
+.mc { position:absolute; width:56px; height:56px; border-color:var(--purple); border-style:solid; }
+.mc-tl { top:-1px; left:-1px; border-width:2px 0 0 2px; }
+.mc-br { bottom:-1px; right:-1px; border-width:0 2px 2px 0; }
+
+/* Info Cards */
+.cards-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  margin-top:56px;
+}
+.info-card {
+  background:var(--bg);
+  padding:36px 30px;
+  transition:background .3s;
+  position:relative; overflow:hidden;
+}
+.info-card::after {
+  content:''; position:absolute; bottom:0; left:0;
+  width:0; height:2px; background:var(--purple); transition:width .4s;
+}
+.info-card:hover::after { width:100%; }
+.info-card:hover { background:var(--bg2); }
+.ic-icon {
+  width:42px; height:42px;
+  background:var(--pg); border:1px solid rgba(155,45,155,.25);
+  border-radius:8px; display:grid; place-items:center;
+  font-size:1.1rem; margin-bottom:16px;
+}
+.ic-title { font-family:var(--fh); font-size:1rem; font-weight:700; color:var(--white); margin-bottom:8px; }
+.ic-text { font-size:.85rem; color:var(--muted); line-height:1.8; font-weight:300; }
+
+/* Disclosure */
+.disclosure-wrap { padding:0 24px; max-width:1140px; margin:0 auto; }
+.disclosure {
+  background:var(--bg2);
+  border:1px solid rgba(155,45,155,.2);
+  border-left:3px solid var(--purple);
+  padding:28px 32px;
+}
+.disclosure p { font-size:.85rem; color:var(--muted); line-height:1.9; font-weight:300; }
+.disclosure strong { color:var(--pl); font-weight:600; }
+
+/* Stats */
+.stats-band {
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  margin-top:72px;
+}
+.stats-inner {
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  max-width:1140px; margin:0 auto; padding:0 24px;
+}
+.stat-cell {
+  padding:48px 16px;
+  text-align:center;
+  border-right:1px solid var(--border);
+  transition:background .3s;
+}
+.stat-cell:last-child { border-right:none; }
+.stat-cell:hover { background:rgba(155,45,155,.05); }
+.stat-n {
+  font-family:var(--fd);
+  font-size:clamp(2.4rem, 6vw, 3.4rem);
+  color:var(--pm); line-height:1; margin-bottom:8px; display:block;
+}
+.stat-l {
+  font-size:.65rem; font-weight:600;
+  letter-spacing:2.5px; text-transform:uppercase; color:var(--muted2);
+}
+
+/* ═══════════════════════════════
+   PAGE 2 — PRODUCTS
+═══════════════════════════════ */
+.products-top {
+  display:flex; align-items:flex-end; justify-content:space-between;
+  gap:20px; flex-wrap:wrap;
+  padding:64px 24px 40px;
+  max-width:1140px; margin:0 auto;
+}
+.filter-wrap { display:flex; gap:8px; flex-wrap:wrap; }
+.f-btn {
+  background:transparent; border:1px solid var(--border);
+  color:var(--muted); font-family:var(--fb); font-size:.7rem;
+  font-weight:600; letter-spacing:2px; text-transform:uppercase;
+  padding:8px 16px; cursor:pointer; border-radius:2px; transition:all .25s;
+}
+.f-btn:hover, .f-btn.active {
+  border-color:var(--purple); color:var(--pl); background:var(--pg);
+}
+
+.products-grid {
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:1px;
+  background:var(--border);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  margin-bottom:72px;
+}
+.prod-card {
+  background:var(--bg); overflow:hidden;
+  position:relative; transition:background .3s;
+  display:flex; flex-direction:column;
+}
+.prod-card:hover { background:var(--bg2); }
+.prod-tag {
+  position:absolute; top:16px; right:16px;
+  background:var(--purple); color:var(--white);
+  font-size:.58rem; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+  padding:4px 10px; border-radius:2px; z-index:2;
+}
+.prod-img {
+  height:190px; background:var(--bg3);
+  display:grid; place-items:center;
+  font-size:clamp(3rem, 8vw, 4.5rem);
+  border-bottom:1px solid var(--border);
+  position:relative; overflow:hidden;
+  transition:transform .4s;
+}
+.prod-img::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(circle at 50% 110%, rgba(155,45,155,.1) 0%, transparent 60%);
+}
+.prod-card:hover .prod-img { transform:scale(1.04); }
+.prod-body { padding:24px; flex:1; display:flex; flex-direction:column; }
+.prod-cat {
+  font-size:.62rem; font-weight:600; letter-spacing:3px;
+  text-transform:uppercase; color:var(--pl); margin-bottom:8px;
+}
+.prod-name {
+  font-family:var(--fh); font-size:1rem; font-weight:800;
+  color:var(--white); margin-bottom:8px; line-height:1.2;
+}
+.prod-desc {
+  font-size:.82rem; color:var(--muted); line-height:1.75;
+  font-weight:300; flex:1; margin-bottom:20px;
+}
+.prod-footer {
+  display:flex; align-items:center; justify-content:space-between;
+  padding-top:16px; border-top:1px solid var(--border); gap:8px; flex-wrap:wrap;
+}
+.prod-from {
+  font-size:.58rem; font-weight:600; letter-spacing:2px;
+  text-transform:uppercase; color:var(--muted2); display:block;
+}
+.prod-price {
+  font-family:var(--fd); font-size:1.9rem;
+  color:var(--pm); line-height:1;
+}
+.shop-btn {
+  display:inline-flex; align-items:center; gap:6px;
+  background:transparent; border:1px solid rgba(155,45,155,.35);
+  color:var(--pl); font-family:var(--fb); font-size:.72rem;
+  font-weight:600; letter-spacing:1.5px; text-transform:uppercase;
+  padding:9px 16px; cursor:pointer; border-radius:2px; transition:all .3s;
+  white-space:nowrap;
+}
+.shop-btn:hover {
+  background:var(--purple); border-color:var(--purple);
+  color:var(--white); transform:translateX(2px);
+}
+
+/* ═══════════════════════════════
+   PAGE 3 — EMAIL
+═══════════════════════════════ */
+.email-page {
+  position:relative;
+  min-height:calc(100svh - var(--nav-h));
+  display:grid; place-items:center;
+  padding:60px 24px 80px;
+  overflow:hidden;
+}
+.email-bg-text {
+  position:absolute;
+  font-family:var(--fd);
+  font-size:clamp(8rem, 35vw, 28rem);
+  color:rgba(155,45,155,.04);
+  top:50%; left:50%; transform:translate(-50%,-50%);
+  letter-spacing:8px; white-space:nowrap;
+  pointer-events:none; user-select:none; line-height:1;
+}
+.email-glow-a {
+  position:absolute;
+  width:min(500px, 100vw); height:min(500px, 100vw);
+  background:radial-gradient(circle, rgba(155,45,155,.11) 0%, transparent 65%);
+  top:15%; right:10%; pointer-events:none;
+}
+.email-glow-b {
+  position:absolute;
+  width:min(300px, 70vw); height:min(300px, 70vw);
+  background:radial-gradient(circle, rgba(155,45,155,.08) 0%, transparent 65%);
+  bottom:15%; left:10%; pointer-events:none;
+}
+.email-inner {
+  position:relative; z-index:2;
+  width:100%; max-width:960px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:64px;
+  align-items:center;
+}
+.email-title {
+  font-family:var(--fd);
+  font-size:clamp(3.2rem, 10vw, 7rem);
+  line-height:.9; color:var(--white); margin-bottom:20px;
+  animation:fadeUp .8s .2s both;
+}
+.email-title span {
+  color:var(--pm); display:block;
+  text-shadow:0 0 60px rgba(181,53,181,.4);
+}
+.email-sub {
+  font-size:.92rem; color:var(--muted); line-height:1.85;
+  font-weight:300; margin-bottom:32px;
+  animation:fadeUp .8s .3s both;
+}
+.email-perks {
+  list-style:none; display:flex; flex-direction:column; gap:11px;
+  animation:fadeUp .8s .4s both;
+}
+.email-perks li {
+  display:flex; align-items:center; gap:11px;
+  font-size:.85rem; color:var(--muted); font-weight:300;
+}
+.perk-dot {
+  width:20px; height:20px; flex-shrink:0;
+  background:var(--pg); border:1px solid rgba(155,45,155,.3);
+  border-radius:50%; display:grid; place-items:center;
+  font-size:.62rem; color:var(--pl);
+}
+
+/* Form */
+.form-card {
+  background:var(--bg2); border:1px solid var(--border);
+  padding:40px 32px; position:relative;
+  animation:fadeUp .8s .3s both;
+}
+.form-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg, var(--purple), var(--pl), transparent);
+}
+.form-title { font-family:var(--fh); font-size:1.2rem; font-weight:800; margin-bottom:5px; }
+.form-sub { font-size:.8rem; color:var(--muted); margin-bottom:28px; font-weight:300; }
+.form-group { margin-bottom:16px; }
+.form-group label {
+  display:block; font-size:.65rem; font-weight:600;
+  letter-spacing:2px; text-transform:uppercase;
+  color:var(--muted); margin-bottom:7px;
+}
+.form-group input,
+.form-group select {
+  width:100%;
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--border);
+  color:var(--white);
+  font-family:var(--fb); font-size:.9rem;
+  padding:13px 14px; border-radius:2px; outline:none;
+  transition:border-color .25s, background .25s;
+  -webkit-appearance:none; appearance:none;
+}
+.form-group input::placeholder { color:var(--muted2); font-weight:300; }
+.form-group input:focus,
+.form-group select:focus {
+  border-color:var(--purple);
+  background:rgba(155,45,155,.05);
+}
+.form-group select option { background:#1a1a1a; color:var(--white); }
+.form-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.submit-btn {
+  width:100%; margin-top:8px;
+  background:var(--purple); color:var(--white);
+  font-family:var(--fh); font-size:.95rem; font-weight:800;
+  letter-spacing:2px; text-transform:uppercase;
+  padding:17px; border:none; border-radius:2px;
+  cursor:pointer; transition:all .3s;
+  position:relative; overflow:hidden;
+}
+.submit-btn::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);
+  transform:translateX(-100%); transition:transform .5s;
+}
+.submit-btn:hover::after { transform:translateX(100%); }
+.submit-btn:hover {
+  background:var(--pm); transform:translateY(-2px);
+  box-shadow:0 12px 40px rgba(155,45,155,.4);
+}
+.form-note { text-align:center; margin-top:14px; font-size:.7rem; color:var(--muted2); font-weight:300; }
+.success-card { display:none; text-align:center; padding:40px 16px; }
+.success-icon {
+  width:68px; height:68px;
+  background:var(--pg); border:1px solid rgba(155,45,155,.3);
+  border-radius:50%; display:grid; place-items:center;
+  font-size:1.7rem; margin:0 auto 18px;
+}
+.success-h { font-family:var(--fh); font-size:1.35rem; font-weight:800; margin-bottom:10px; }
+.success-p { font-size:.85rem; color:var(--muted); line-height:1.7; font-weight:300; }
+
+/* ═══════════════════════════════
+   FOOTER
+═══════════════════════════════ */
+footer {
+  background:#050505;
+  border-top:1px solid var(--border);
+  padding:48px 24px;
+}
+.footer-inner {
+  max-width:1140px; margin:0 auto;
+  display:flex; align-items:center;
+  justify-content:space-between; flex-wrap:wrap; gap:20px;
+}
+.footer-logo { font-family:var(--fd); font-size:1.4rem; letter-spacing:5px; color:var(--pm); }
+.footer-nav { display:flex; gap:20px; list-style:none; flex-wrap:wrap; }
+.footer-nav a { color:var(--muted); font-size:.75rem; font-weight:500; letter-spacing:1px; transition:color .25s; }
+.footer-nav a:hover { color:var(--white); }
+.footer-copy { font-size:.7rem; color:var(--muted2); font-weight:300; }
+
+/* ═══════════════════════════════
+   TABLET  ≤ 900px
+═══════════════════════════════ */
+@media (max-width:900px) {
+  /* Nav → hamburger */
+  .nav-links { display:none; }
+  .hamburger { display:flex; }
+
+  /* Hero */
+  .hero { padding:48px 20px 90px; }
+
+  /* About mission: stack */
+  .about-mission { grid-template-columns:1fr; gap:40px; padding:60px 20px; }
+  .mission-box { max-width:260px; margin:0 auto; }
+
+  /* Cards: stack */
+  .cards-grid { grid-template-columns:1fr; }
+
+  /* Stats: 2x2 */
+  .stats-inner { grid-template-columns:repeat(2,1fr); padding:0 20px; }
+  .stat-cell:nth-child(2) { border-right:none; }
+  .stat-cell:nth-child(3) { border-top:1px solid var(--border); }
+  .stat-cell:nth-child(4) { border-top:1px solid var(--border); border-right:none; }
+
+  /* Products: 2 cols */
+  .products-top { padding:48px 20px 32px; flex-direction:column; align-items:flex-start; }
+  .products-grid { grid-template-columns:repeat(2,1fr); }
+
+  /* Email: stack */
+  .email-inner { grid-template-columns:1fr; gap:40px; }
+  .email-page { padding:48px 20px 60px; }
+
+  /* Sections */
+  .section { padding:56px 20px; }
+  .disclosure-wrap { padding:0 20px; }
+
+  /* Footer */
+  footer { padding:40px 20px; }
+  .footer-inner { flex-direction:column; align-items:flex-start; gap:16px; }
+}
+
+/* ═══════════════════════════════
+   PHONE  ≤ 540px
+═══════════════════════════════ */
+@media (max-width:540px) {
+  /* Products: 1 col */
+  .products-grid { grid-template-columns:1fr; }
+
+  /* Stats: 1 col */
+  .stats-inner { grid-template-columns:1fr; }
+  .stat-cell { border-right:none !important; border-top:1px solid var(--border); }
+  .stat-cell:first-child { border-top:none; }
+
+  /* Hero buttons: full width */
+  .hero-actions { flex-direction:column; align-items:center; }
+  .btn-primary, .btn-ghost { width:100%; justify-content:center; }
+
+  /* Form: single col */
+  .form-row-2 { grid-template-columns:1fr; }
+  .form-card { padding:28px 20px; }
+
+  /* Email title smaller */
+  .email-title { font-size:clamp(2.8rem, 13vw, 4rem); }
+
+  /* Filter buttons: scrollable row */
+  .filter-wrap { flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; -webkit-overflow-scrolling:touch; }
+  .filter-wrap::-webkit-scrollbar { height:2px; }
+  .filter-wrap::-webkit-scrollbar-thumb { background:var(--purple); }
+  .f-btn { flex-shrink:0; }
+
+  /* Scroll hint: hide on very small */
+  .scroll-hint { display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-logo" onclick="showPage('about');closeMobile()">GAINSDOM</div>
+  <ul class="nav-links">
+    <li><a href="#" id="nav-about" class="active" onclick="showPage('about');return false;">About</a></li>
+    <li><a href="#" id="nav-products" onclick="showPage('products');return false;">Products</a></li>
+    <li><a href="#" id="nav-email" class="nav-cta" onclick="showPage('email');return false;">Free Guide ↗</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#" id="mob-about" class="active" onclick="showPage('about');closeMobile();return false;">About</a>
+  <a href="#" id="mob-products" onclick="showPage('products');closeMobile();return false;">Products</a>
+  <a href="#" id="mob-email" onclick="showPage('email');closeMobile();return false;">Free Guide ↗</a>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE 1 — ABOUT
+═══════════════════════════════ -->
+<div class="page active" id="page-about">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-inner">
+      <div class="hero-pill">Home Fitness Affiliate</div>
+      <h1 class="hero-h1">YOUR GYM<em>IS HOME</em></h1>
+      <p class="hero-p">GAINSDOM hand-picks the best home workout equipment from around the world — so you can build the body you want, on your schedule, in your own space.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary" onclick="showPage('products');return false;">Browse Equipment →</a>
+        <a href="#" class="btn-ghost" onclick="showPage('email');return false;">Get Free Guide</a>
+      </div>
+    </div>
+    <div class="scroll-hint"><div class="scroll-line"></div><span>Scroll</span></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Mission -->
+  <div class="about-mission">
+    <div>
+      <div class="label">Our Story</div>
+      <h2 class="heading">Built For People Who Train <span>On Their Terms</span></h2>
+      <p class="body-text">GAINSDOM was born from one simple truth: you don't need a gym membership to get in great shape. The gym was always the barrier — not the work. We remove that barrier by curating the best affordable home fitness gear so that anyone, anywhere, can build their ideal body.</p>
+    </div>
+    <div>
+      <div class="mission-box">
+        🏋️
+        <div class="mc mc-tl"></div>
+        <div class="mc mc-br"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Cards -->
+  <div class="section">
+    <div class="label">What We Stand For</div>
+    <h2 class="heading">Everything You Need.<br><span>Nothing You Don't.</span></h2>
+    <div class="cards-grid">
+      <div class="info-card">
+        <div class="ic-icon">🎯</div>
+        <div class="ic-title">Curated With Purpose</div>
+        <p class="ic-text">Every item is selected based on verified reviews, real-world effectiveness, and value for home training. Quality over quantity, always.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">🤝</div>
+        <div class="ic-title">Honest Affiliate Model</div>
+        <p class="ic-text">We partner with AliExpress as an affiliate. When you shop through our links, we earn a small commission — at zero extra cost to you.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">💰</div>
+        <div class="ic-title">Every Budget Covered</div>
+        <p class="ic-text">We cover setups from $20 starter kits to full home gyms, so you can build your training space at any stage of your journey.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">📩</div>
+        <div class="ic-title">Community First</div>
+        <p class="ic-text">Join thousands getting exclusive deals, workout tips, and new product drops weekly. Our email list is the best way to save more.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Disclosure -->
+  <div class="disclosure-wrap" style="padding-bottom:0;">
+    <div class="disclosure">
+      <p><strong>⚠ Affiliate Disclosure:</strong> GAINSDOM participates in the AliExpress affiliate program. We may earn a commission on purchases made through links on this site at <strong>no additional cost to you</strong>. We only recommend products we believe deliver genuine value. Your trust is the foundation of this brand.</p>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-band">
+    <div class="stats-inner">
+      <div class="stat-cell"><span class="stat-n">500+</span><p class="stat-l">Products Curated</p></div>
+      <div class="stat-cell"><span class="stat-n">$0</span><p class="stat-l">Extra Cost To You</p></div>
+      <div class="stat-cell"><span class="stat-n">100%</span><p class="stat-l">Home Workout Focus</p></div>
+      <div class="stat-cell"><span class="stat-n">24/7</span><p class="stat-l">Shop Anytime</p></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">GAINSDOM</div>
+      <ul class="footer-nav">
+        <li><a href="#" onclick="showPage('about');return false;">About</a></li>
+        <li><a href="#" onclick="showPage('products');return false;">Products</a></li>
+        <li><a href="#" onclick="showPage('email');return false;">Free Guide</a></li>
+      </ul>
+      <p class="footer-copy">© 2025 GAINSDOM — AliExpress Affiliate. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE 2 — PRODUCTS
+═══════════════════════════════ -->
+<div class="page" id="page-products">
+  <div class="products-top">
+    <div>
+      <div class="label">Hand-Picked Gear</div>
+      <h2 class="heading" style="margin-bottom:0;">Shop Home <span>Fitness</span></h2>
+    </div>
+    <div class="filter-wrap">
+      <button class="f-btn active" onclick="filterProducts(this,'all')">All</button>
+      <button class="f-btn" onclick="filterProducts(this,'resistance')">Resistance</button>
+      <button class="f-btn" onclick="filterProducts(this,'weights')">Weights</button>
+      <button class="f-btn" onclick="filterProducts(this,'cardio')">Cardio</button>
+      <button class="f-btn" onclick="filterProducts(this,'core')">Core</button>
+    </div>
+  </div>
+
+  <div class="products-grid" id="products-grid">
+    <div class="prod-card" data-cat="weights">
+      <span class="prod-tag">Best Seller</span>
+      <div class="prod-img">🏋️</div>
+      <div class="prod-body">
+        <div class="prod-cat">Weights</div>
+        <div class="prod-name">Adjustable Dumbbell Set</div>
+        <p class="prod-desc">Replaces an entire rack. Fast weight adjustment 5–52 lbs. Compact and perfect for any home setup — beginner or advanced.</p>
+        <div class="prod-footer">
+          <div><span class="prod-from">From</span><span class="prod-price">$39</span></div>
+          <a href="https://www.aliexpress.com/wholesale?SearchText=adjustable+dumbbell+set" target="_blank" class="shop-btn">Shop Now →</a>
+        </div>
+      </div>
+    </div>
+    <div class="prod-card" data-cat="resistance">
+      <span class="prod-tag">Top Rated</span>
+      <div class="prod-img">🔴</div>
+      <div class="prod-body">
+        <div class="prod-cat">Resistance</div>
+        <div class="prod-name">Resistance Band Kit</div>
+        <p class="prod-desc">5-level band set covering full-body strength, mobility, and flexibility. Lightweight and portable — train anywhere.</p>
+        <div class="prod-footer">
+          <div><span class="prod-from">From</span><span class="prod-price">$12</span></div>
+          <a href="https://www.aliexpress.com/wholesale?SearchText=resistance+band+set+workout" target="_blank" class="shop-btn">Shop Now →</a>
+        </div>
+      </div>
+    </div>
+    <div class="prod-card" data-cat="resistance">
+      <div class="prod-img">🤸</div>
+      <div class="prod-body">
+        <div class="prod-cat">Resistance</div>
+        <div class="prod-name">Doorway Pull-Up Bar</div>
+        <p class="prod-desc">No drilling needed. Fits any standard door frame. Handles pull-ups, chin-ups, and hanging core work with ease.</p>
+        <div class="prod-footer">
+          <div><span class="prod-from">From</span><span class="prod-price">$18</span></div>
+          <a href="https://www.aliexpress.com/wholesale?SearchText=pull+up+bar+doorway+home" target="_blank" class="shop-btn">Shop Now →</a>
+        </div>
+      </div>
+    </div>
+    <div class="prod-card" data-cat="cardio">
+      <span class="prod-tag">New</span>
+      <div class="prod-img">⏱️</div>
+      <div class="prod-body">
+        <div class="prod-cat">Cardio</div>
+        <div class="prod-name">Speed Jump Rope</div>
+        <p class="prod-desc">Ball-bearing speed cable rope for HIIT and cardio. Burns more calories per minute than most machines. Adjustable length.</p>
+        <div class="prod-footer">
+          <div><span class="prod-from">From</span><span class="prod-price">$8</span></div>
+          <a href="https://www.aliexpress.com/wholesale?SearchText=speed+jump+rope+cable+workout" target="_blank" class="shop-btn">Shop Now →</a>
+        </div>
+      </div>
+    </div>
+    <div class="prod-card" data-cat="core">
+      <div class="prod-img">💪</div>
+      <div class="prod-body">
+        <div class="prod-cat">Core</div>
+        <div class="prod-name">Ab Roller Wheel</div>
+        <p class="prod-desc">One of the most effective core tools ever made. Knee pad included. Collapses flat for easy under-bed storage.</p>
+        <div class="prod-footer">
+          <div><span class="prod-from">From</span><span class="prod-price">$10</span></div>
+          <a href="https://www.aliexpress.com/wholesale?SearchText=ab+roller+wheel+core+workout" target="_blank" class="shop-btn">Shop Now →</a>
+        </div>
+      </div>
+    </div>
+    <div class="prod-card" data-cat="weights">
+      <div class="prod-img">🧘</div>
+      <div class="prod-body">
+        <div class="prod-cat">Accessories</div>
+        <div class="prod-name">Extra-Thick Gym Mat</div>
+        <p class="prod-desc">10mm high-density foam. Protects your joints on any surface. Perfect for yoga, stretching, and bodyweight workouts.</p>
+        <div class="prod-footer">
+          <div><span class="prod-from">From</span><span class="prod-price">$15</span></div>
+          <a href="https://www.aliexpress.com/wholesale?SearchText=thick+yoga+gym+exercise+mat" target="_blank" class="shop-btn">Shop Now →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">GAINSDOM</div>
+      <ul class="footer-nav">
+        <li><a href="#" onclick="showPage('about');return false;">About</a></li>
+        <li><a href="#" onclick="showPage('email');return false;">Free Guide</a></li>
+      </ul>
+      <p class="footer-copy">© 2025 GAINSDOM — AliExpress Affiliate. Prices approximate, may vary.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE 3 — EMAIL
+═══════════════════════════════ -->
+<div class="page" id="page-email">
+  <div class="email-page">
+    <div class="email-bg-text">GAINS</div>
+    <div class="email-glow-a"></div>
+    <div class="email-glow-b"></div>
+    <div class="email-inner">
+      <div>
+        <div class="label" style="animation:fadeUp .8s .1s both; opacity:0;">Free Resource</div>
+        <h2 class="email-title">BUILD YOUR<span>HOME GYM</span>STARTER KIT</h2>
+        <p class="email-sub">Sign up and get our free Home Gym Starter Guide instantly — plus weekly deals, workout tips, and exclusive product drops straight to your inbox.</p>
+        <ul class="email-perks">
+          <li><span class="perk-dot">✓</span> Free Home Gym Beginner's Guide (PDF)</li>
+          <li><span class="perk-dot">✓</span> Exclusive deals not listed on site</li>
+          <li><span class="perk-dot">✓</span> Weekly workout tips &amp; gear reviews</li>
+          <li><span class="perk-dot">✓</span> First access to new product drops</li>
+          <li><span class="perk-dot">✓</span> Unsubscribe anytime — zero spam</li>
+        </ul>
+      </div>
+      <div>
+        <div class="form-card">
+          <div id="form-wrap">
+            <div class="form-title">Join the Community</div>
+            <div class="form-sub">Free forever. No credit card required.</div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" id="fname" placeholder="Alex" autocomplete="given-name">
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" id="lname" placeholder="Johnson" autocomplete="family-name">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="email" placeholder="alex@email.com" autocomplete="email" inputmode="email">
+            </div>
+            <div class="form-group">
+              <label>Your Main Goal</label>
+              <select id="goal">
+                <option value="" disabled selected>Select your goal...</option>
+                <option>Lose weight at home</option>
+                <option>Build muscle without a gym</option>
+                <option>Get fitter &amp; more active</option>
+                <option>Set up my home gym</option>
+                <option>Improve strength &amp; endurance</option>
+              </select>
+            </div>
+            <button class="submit-btn" onclick="handleSubmit()">Get My Free Guide →</button>
+            <p class="form-note">🔒 Your info is safe. We never sell your data.</p>
+          </div>
+          <div class="success-card" id="success-card">
+            <div class="success-icon">🎉</div>
+            <div class="success-h">You're In!</div>
+            <p class="success-p">Check your inbox for your free Home Gym Starter Kit. Welcome to the GAINSDOM community — let's get to work.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* PAGE SWITCHING */
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  const desktopNav = document.getElementById('nav-' + name);
+  const mobileNav  = document.getElementById('mob-' + name);
+  if (desktopNav) desktopNav.classList.add('active');
+  if (mobileNav)  mobileNav.classList.add('active');
+  window.scrollTo({ top:0, behavior:'instant' });
+}
+
+/* HAMBURGER */
+function toggleMobile() {
+  const menu = document.getElementById('mobile-menu');
+  const btn  = document.getElementById('hamburger');
+  const open = menu.classList.toggle('open');
+  btn.classList.toggle('open', open);
+}
+function closeMobile() {
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+// Close mobile menu if user taps outside
+document.addEventListener('click', function(e) {
+  const menu = document.getElementById('mobile-menu');
+  const btn  = document.getElementById('hamburger');
+  if (menu.classList.contains('open') && !menu.contains(e.target) && !btn.contains(e.target)) {
+    closeMobile();
+  }
+});
+
+/* PRODUCT FILTER */
+function filterProducts(btn, cat) {
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.prod-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+  });
+}
+
+/* FORM SUBMIT */
+function handleSubmit() {
+  const fname = document.getElementById('fname').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const goal  = document.getElementById('goal').value;
+  if (!fname) { alert('Please enter your first name.'); return; }
+  if (!email || !email.includes('@') || !email.includes('.')) { alert('Please enter a valid email address.'); return; }
+  if (!goal)  { alert('Please select your main goal.'); return; }
+  document.getElementById('form-wrap').style.display = 'none';
+  document.getElementById('success-card').style.display = 'block';
+}
+</script>
+</body>
+</html>
